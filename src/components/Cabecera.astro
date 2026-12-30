@@ -3,7 +3,7 @@ import Logo from '../assets/logo/horizontal.svg';
 import { menu } from '../data/sitio.js';
 ---
 <header class="contenedor">
-  <a class="marca" href="/" aria-label="Edificio Rodríguez Pinto, inicio"><Logo /></a>
+  <a class="marca" href={import.meta.env.BASE_URL} aria-label="Edificio Rodríguez Pinto, inicio"><Logo /></a>
   <button class="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   <nav id="menu" aria-label="Principal">
     {menu.map((m) => <a href={m.href}>{m.texto}</a>)}
