@@ -1,0 +1,34 @@
+---
+import Logo from '../assets/logo/horizontal.svg';
+import { menu } from '../data/sitio.js';
+---
+<header class="contenedor">
+  <a class="marca" href="/" aria-label="Edificio Rodríguez Pinto, inicio"><Logo /></a>
+  <button class="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal">
+    {menu.map((m) => <a href={m.href}>{m.texto}</a>)}
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<script>
+  import '../scripts/menu.js';
+</script>
+
+<style>
+  header { position: relative; z-index: 5; width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 5.5rem; }
+  .marca { padding-block: .6rem; }
+  .marca :global(svg) { height: 1.9rem; width: auto; }
+  nav { display: flex; gap: 2.25rem; }
+  nav a { padding-block: .6rem; font-weight: 500; text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-underline-offset: .4em; }
+  .abrir { display: none; }
+  @media (max-width: 48rem) {
+    header { min-height: 4.5rem; }
+    .marca :global(svg) { height: 1.6rem; }
+    .abrir { display: block; min-height: 2.75rem; padding: 0; border: 0; background: none; font-weight: 600; cursor: pointer; }
+    nav { display: none; position: absolute; inset: 100% var(--margen) auto; flex-direction: column; gap: 0; padding: .75rem 1.5rem; border-radius: var(--radio); background: var(--blanco); color: var(--granate); }
+    nav.abierto { display: flex; }
+    nav a { padding-block: .8rem; font: 600 1.5rem/1.2 var(--titulo); }
+  }
+</style>

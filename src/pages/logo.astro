@@ -1,0 +1,31 @@
+---
+// Página interna para presentar el logo. Se puede borrar antes de publicar.
+import Base from '../layouts/Base.astro';
+import Logo from '../assets/logo/principal.svg';
+import Horizontal from '../assets/logo/horizontal.svg';
+---
+<Base titulo="Logo nuevo | Edificio Rodríguez Pinto" descripcion="Propuesta de logo" indexar={false}>
+  <main>
+    <section class="uno"><Logo /></section>
+    <section class="dos">
+      <h1>El logo es la esquina</h1>
+      <p>El edificio está donde Manuel Rodríguez se cruza con Aníbal Pinto. Pinto sube como torre, Rodríguez es la avenida y las dos comparten la O.</p>
+    </section>
+    <section class="tres"><Logo /></section>
+    <section class="cuatro"><Horizontal /></section>
+    <section class="cinco"><img src="/favicon.svg" alt="Símbolo" width="180" height="180" /><img src="/favicon.svg" alt="" width="64" height="64" /><img src="/favicon.svg" alt="" width="32" height="32" /></section>
+  </main>
+</Base>
+
+<style>
+  main { display: grid; grid-template-columns: 2fr 1fr; min-height: 100vh; }
+  section { display: flex; align-items: center; justify-content: center; padding: clamp(2rem, 5vw, 5rem); }
+  section :global(svg) { width: 100%; height: auto; }
+  .uno { background: var(--celeste); }
+  .dos { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 1rem; }
+  h1 { font-size: var(--t-m); }
+  .tres { background: var(--granate); color: var(--celeste); grid-row: span 2; }
+  .tres :global(svg) { max-width: 26rem; }
+  .cinco { gap: 1.5rem; align-items: flex-end; background: var(--celeste-claro); }
+  @media (max-width: 48rem) { main { grid-template-columns: 1fr; } }
+</style>

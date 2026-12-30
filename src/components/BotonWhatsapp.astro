@@ -1,0 +1,20 @@
+---
+import { enlaceWhatsapp, mensajeVisita } from '../data/sitio.js';
+---
+<a class="flotante" href={enlaceWhatsapp(mensajeVisita)} target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+  import '../scripts/flotante.js';
+</script>
+
+<style>
+  .flotante {
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 9;
+    padding: .8rem 1.3rem; background: var(--granate); color: var(--blanco);
+    border-radius: 99px; font-weight: 600; text-decoration: none;
+    visibility: hidden; opacity: 0;
+    transition: background-color .2s, color .2s, opacity .2s, visibility .2s;
+  }
+  .flotante.visible { visibility: visible; opacity: 1; }
+  .flotante:hover { background: #6d1933; }
+</style>

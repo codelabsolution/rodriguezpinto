@@ -1,0 +1,42 @@
+---
+import { sitio } from '../data/sitio.js';
+---
+<section class="seccion" id="contacto">
+  <div class="contenedor">
+    <h2>Escríbenos</h2>
+    <form data-whatsapp={sitio.whatsapp}>
+      <p>
+        Hola, soy <input name="nombre" aria-label="Tu nombre" placeholder="tu nombre" autocomplete="name" required />
+        y quiero visitar el edificio <select name="cuando" aria-label="Cuándo quieres visitar">
+          <option>esta semana</option>
+          <option>la próxima semana</option>
+          <option>un fin de semana</option>
+        </select>.
+      </p>
+      <button class="boton" type="submit">Enviar por WhatsApp</button>
+    </form>
+    <p class="llamar">O llámanos: {sitio.telefonos.map((t) => <a href={`tel:${t.numero}`}>{t.texto}</a>)}</p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/formulario.js';
+</script>
+
+<style>
+  section { background: var(--celeste); }
+  h2 { font-size: var(--t-m); margin-bottom: 1.5rem; }
+  form p { font: 600 var(--t-l)/1.35 var(--titulo); letter-spacing: -.025em; max-width: 24ch; text-wrap: wrap; }
+  input, select {
+    font: inherit; letter-spacing: inherit; color: var(--granate); max-width: 100%; padding: 0 .1em; border: 0; border-radius: 0;
+    border-bottom: 3px solid var(--granate); background: transparent;
+  }
+  input { width: 7.5em; }
+  input::placeholder { color: var(--granate); opacity: .62; }
+  select { cursor: pointer; }
+  option { font-size: 1rem; background: var(--blanco); }
+  :is(input, select):focus { outline: 0; background: var(--celeste-claro); }
+  form .boton { margin-top: 2.5rem; }
+  .llamar { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 2.5rem; font-size: 1.2rem; }
+  .llamar a { font-weight: 600; text-underline-offset: .3em; }
+</style>

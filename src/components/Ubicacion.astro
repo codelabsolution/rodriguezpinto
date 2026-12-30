@@ -1,0 +1,30 @@
+---
+import { sitio, universidades } from '../data/sitio.js';
+const lugar = encodeURIComponent(`${sitio.direccion}, ${sitio.ciudad}, Chile`);
+---
+<section class="seccion" id="ubicacion">
+  <div class="contenedor">
+    <div class="arriba">
+      <h2>Cerca del centro y de cuatro universidades</h2>
+      <div>
+        <p class="direccion">{sitio.direccion}, esquina Manuel Rodríguez, {sitio.ciudad}.</p>
+        <a class="boton" href={`https://www.google.com/maps/search/?api=1&query=${lugar}`} target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+    <iframe title={`Mapa de ${sitio.direccion}`} src={`https://www.google.com/maps?q=${lugar}&z=15&hl=es&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <ul>{universidades.map((u) => <li>{u}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .arriba { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem 4rem; align-items: end; }
+  h2 { max-width: 15ch; }
+  .direccion { font-size: 1.2rem; max-width: 30ch; margin-bottom: 1.25rem; }
+  iframe { display: block; width: 100%; height: clamp(22rem, 45vw, 36rem); margin-block: clamp(2rem, 5vw, 4rem) 2rem; border: 0; border-radius: var(--radio); background: var(--celeste-claro); }
+  ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem 2.5rem; }
+  li { font-weight: 500; text-wrap: balance; }
+  @media (max-width: 48rem) {
+    .arriba { grid-template-columns: 1fr; }
+    ul { grid-template-columns: 1fr; }
+  }
+</style>

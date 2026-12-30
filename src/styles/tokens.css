@@ -1,0 +1,19 @@
+:root {
+  --granate: #4b0f22;
+  --granate-suave: #7a4a58;
+  --celeste: #a9d0e6;
+  --celeste-claro: #e6f1f7;
+  --linea: #c9dce6;
+  --blanco: #fff;
+
+  --titulo: 'Funnel Display Variable', system-ui, sans-serif;
+  --texto: 'Funnel Sans Variable', system-ui, sans-serif;
+
+  --t-xl: clamp(2.7rem, 1.2rem + 5.4vw, 6.25rem);
+  --t-l: clamp(2rem, 1.2rem + 3.2vw, 4rem);
+  --t-m: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+
+  --margen: clamp(1.25rem, 4vw, 4rem);
+  --seccion: clamp(5rem, 11vw, 10rem);
+  --radio: 14px;
+}

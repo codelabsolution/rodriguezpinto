@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import Cabecera from './Cabecera.astro';
+import edificio from '../assets/fotos/edificio-recorte.png';
+import { enlaceWhatsapp, mensajeVisita } from '../data/sitio.js';
+
+const cielos = [
+  { id: 'dia', texto: 'Día' },
+  { id: 'tarde', texto: 'Atardecer' },
+  { id: 'noche', texto: 'Noche' },
+];
+---
+<section class="portada" data-cielo="dia">
+  <Cabecera />
+  <div class="contenedor escena">
+    <h1>En la esquina de Rodríguez con Pinto</h1>
+    <Image class="edificio" src={edificio} alt="Fachada del Edificio Rodríguez Pinto" widths={[480, 800, 1200, 1560]} sizes="(max-width: 48rem) 100vw, 58vw" format="webp" quality={84} loading="eager" fetchpriority="high" />
+    <div class="oferta">
+      <p>Departamentos nuevos en venta en Concepción, con 2&nbsp;dormitorios y entrega inmediata.</p>
+      <a class="boton" href={enlaceWhatsapp(mensajeVisita)} target="_blank" rel="noopener">Agendar visita</a>
+    </div>
+    <div class="cielos" role="group" aria-label="Ver el edificio a distintas horas">
+      {cielos.map((c) => <button type="button" data-ver={c.id} aria-pressed={String(c.id === 'dia')}>{c.texto}</button>)}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/cielo.js';
+</script>
+
+<style is:global>
+  @property --alto { syntax: '<color>'; inherits: false; initial-value: #8fc3e2; }
+  @property --bajo { syntax: '<color>'; inherits: false; initial-value: #e4f1f8; }
+</style>
+<style>
+  .portada {
+    --alto: #8fc3e2; --bajo: #e4f1f8;
+    display: flex; flex-direction: column; min-height: 100svh; overflow: hidden;
+    background: linear-gradient(var(--alto), var(--bajo)); color: var(--granate);
+    transition: --alto 1.2s, --bajo 1.2s, color .8s;
+  }
+  .portada[data-cielo='tarde'] { --alto: #e79a8c; --bajo: #fde3bd; }
+  .portada[data-cielo='noche'] { --alto: #0d1733; --bajo: #3b4f86; color: #eaf3fa; }
+
+  .escena {
+    flex: 1; width: 100%; display: grid;
+    grid-template: auto 1fr auto / minmax(0, 1fr) minmax(0, 1.35fr);
+    column-gap: 2rem;
+  }
+  h1 { grid-area: 1 / 1 / 2 / 3; font-size: var(--t-xl); max-width: 10.5ch; padding-top: clamp(1rem, 4vh, 3rem); position: relative; z-index: 1; }
+  .edificio {
+    grid-area: 1 / 2 / 4 / 3; align-self: end; justify-self: end;
+    width: auto; max-width: 100%; max-height: calc(100svh - 5.5rem); object-fit: contain; object-position: bottom;
+    transition: filter 1.2s;
+  }
+  [data-cielo='tarde'] .edificio { filter: sepia(.28) saturate(1.25) brightness(.94); }
+  [data-cielo='noche'] .edificio { filter: brightness(.5) saturate(.75) hue-rotate(-12deg) contrast(1.1); }
+
+  .oferta { grid-area: 2 / 1 / 3 / 2; align-self: end; padding-bottom: 2rem; }
+  .oferta p { font-size: 1.2rem; max-width: 27ch; margin-bottom: 1.5rem; }
+  [data-cielo='noche'] .boton { background: var(--celeste); color: var(--granate); }
+
+  .cielos { grid-area: 3 / 1 / 4 / 2; display: flex; gap: 1.5rem; padding-bottom: 1.5rem; }
+  .cielos button { min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; font-weight: 500; }
+  .cielos button[aria-pressed='true'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; }
+
+  @media (max-width: 48rem) {
+    .escena { grid-template: auto auto auto 1fr / 1fr; }
+    h1, .edificio, .oferta, .cielos { grid-area: auto; }
+    h1 { order: 1; }
+    .oferta { order: 2; padding: 1.25rem 0 0; }
+    .oferta p { font-size: 1.0625rem; }
+    .cielos { order: 3; padding: .75rem 0 .5rem; }
+    .edificio { order: 4; justify-self: center; max-height: none; }
+  }
+</style>

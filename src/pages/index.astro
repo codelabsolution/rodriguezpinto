@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Portada from '../components/Portada.astro';
+import Departamento from '../components/Departamento.astro';
+import Edificio from '../components/Edificio.astro';
+import Ubicacion from '../components/Ubicacion.astro';
+import Contacto from '../components/Contacto.astro';
+import Pie from '../components/Pie.astro';
+import BotonWhatsapp from '../components/BotonWhatsapp.astro';
+---
+<Base
+  titulo="Edificio Rodríguez Pinto | Departamentos en venta en Concepción"
+  descripcion="Departamentos nuevos de 2 dormitorios y 2 baños, con estacionamiento y bodega, en Aníbal Pinto 1430, Concepción. Entrega inmediata."
+>
+  <main>
+    <Portada />
+    <Departamento />
+    <Edificio />
+    <Ubicacion />
+    <Contacto />
+  </main>
+  <Pie />
+  <BotonWhatsapp />
+</Base>

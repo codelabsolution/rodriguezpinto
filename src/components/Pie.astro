@@ -1,0 +1,22 @@
+---
+import Logo from '../assets/logo/principal.svg';
+import { sitio } from '../data/sitio.js';
+---
+<footer>
+  <div class="contenedor">
+    <Logo />
+    <div>
+      <p>{sitio.direccion}, {sitio.ciudad}</p>
+      <a href={sitio.instagram} target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--celeste); padding-block: 2rem clamp(2rem, 4vw, 4rem); }
+  .contenedor { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5rem; }
+  .contenedor :global(svg) { width: min(100%, 44rem); height: auto; flex: 0 1 auto; min-width: 0; }
+  div > div { flex: none; }
+  a { display: inline-block; padding-block: .5rem; text-underline-offset: .3em; }
+  @media (max-width: 48rem) { .contenedor { flex-direction: column; align-items: flex-start; } }
+</style>
