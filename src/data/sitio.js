@@ -3,6 +3,8 @@ export const sitio = {
   nombre: 'Edificio Rodríguez Pinto',
   direccion: 'Aníbal Pinto 1430',
   ciudad: 'Concepción',
+  // Punto exacto del edificio. Se usa en vez de la dirección porque Google la ubica en otro sector.
+  coordenadas: { lat: -36.81688, lng: -73.05609 },
   instagram: 'https://www.instagram.com/edifrodriguezpinto/',
   videoId: 'myWW7BPM7tQ',
   // Solo números, con código de país. Este recibe los mensajes de la web.

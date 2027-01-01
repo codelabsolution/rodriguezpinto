@@ -20,6 +20,8 @@ const datos = {
     addressLocality: sitio.ciudad,
     addressCountry: 'CL',
   },
+  geo: { '@type': 'GeoCoordinates', latitude: sitio.coordenadas.lat, longitude: sitio.coordenadas.lng },
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${sitio.coordenadas.lat},${sitio.coordenadas.lng}`,
   sameAs: [sitio.instagram],
 };
 ---

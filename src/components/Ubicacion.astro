@@ -1,6 +1,7 @@
 ---
 import { sitio, universidades } from '../data/sitio.js';
-const lugar = encodeURIComponent(`${sitio.direccion}, ${sitio.ciudad}, Chile`);
+const punto = `${sitio.coordenadas.lat},${sitio.coordenadas.lng}`;
+const mapa = 'https://www.google.com/maps?z=17&hl=es&output=embed';
 ---
 <section class="seccion" id="ubicacion">
   <div class="contenedor">
@@ -8,23 +9,66 @@ const lugar = encodeURIComponent(`${sitio.direccion}, ${sitio.ciudad}, Chile`);
       <h2>Cerca del centro y de cuatro universidades</h2>
       <div>
         <p class="direccion">{sitio.direccion}, esquina Manuel Rodríguez, {sitio.ciudad}.</p>
-        <a class="boton" href={`https://www.google.com/maps/search/?api=1&query=${lugar}`} target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="boton" href={`https://www.google.com/maps/dir/?api=1&destination=${punto}`} target="_blank" rel="noopener">Cómo llegar</a>
       </div>
     </div>
-    <iframe title={`Mapa de ${sitio.direccion}`} src={`https://www.google.com/maps?q=${lugar}&z=15&hl=es&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="mapa">
+      <iframe title={`Mapa de ${sitio.direccion}`} src={`${mapa}&ll=${punto}`} data-libre={`${mapa}&q=${punto}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="marca">
+        <i></i><i></i><i></i>
+        <svg viewBox="0 0 48 62" aria-hidden="true">
+          <path d="M24 61C24 61 46 38.500 46 23.500A22 22 0 0 0 2 23.500C2 38.500 24 61 24 61Z" fill="#4b0f22" stroke="#fff" stroke-width="2.500" />
+          <path d="M15 34V17l9-5v22M24 20h9v14M12 34h24" fill="none" stroke="#a9d0e6" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <p><strong>{sitio.nombre}</strong>{sitio.direccion}</p>
+      </div>
+      <button class="boton" type="button">Explorar el mapa</button>
+    </div>
     <ul>{universidades.map((u) => <li>{u}</li>)}</ul>
   </div>
 </section>
+
+<script>
+  import '../scripts/mapa.js';
+</script>
 
 <style>
   .arriba { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem 4rem; align-items: end; }
   h2 { max-width: 15ch; }
   .direccion { font-size: 1.2rem; max-width: 30ch; margin-bottom: 1.25rem; }
-  iframe { display: block; width: 100%; height: clamp(22rem, 45vw, 36rem); margin-block: clamp(2rem, 5vw, 4rem) 2rem; border: 0; border-radius: var(--radio); background: var(--celeste-claro); }
+  .mapa { position: relative; height: clamp(22rem, 45vw, 36rem); margin-block: clamp(2rem, 5vw, 4rem) 2rem; border-radius: var(--radio); overflow: hidden; background: var(--celeste-claro); }
+  iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .mapa .boton { position: absolute; right: 1rem; top: 1rem; min-height: 2.75rem; padding: .5rem 1.25rem; box-shadow: 0 4px 16px #4b0f2233; }
+
+  /* El punto va siempre al centro, que es donde el mapa se abre. */
+  .marca { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; transition: opacity .3s; }
+  .marca svg { position: absolute; left: -1.6rem; bottom: 0; width: 3.2rem; max-width: none; transform-origin: 50% 100%; filter: drop-shadow(0 6px 6px #4b0f2240); animation: caer .9s cubic-bezier(.3, 0, .4, 1) both; }
+  .marca p { position: absolute; left: 2.25rem; bottom: 1.1rem; width: max-content; padding: .55rem .9rem; border-radius: 10px; background: var(--blanco); font-size: .9375rem; line-height: 1.35; box-shadow: 0 6px 20px #4b0f2233; animation: aparecer .5s .75s both; }
+  .marca strong { display: block; font-family: var(--titulo); font-size: 1.0625rem; }
+  .marca i { position: absolute; left: -4.5rem; top: -4.5rem; width: 9rem; height: 9rem; border-radius: 50%; background: #8a1f4040; border: 2px solid #8a1f4099; opacity: 0; animation: onda 3.6s .8s ease-out infinite; }
+  .marca i:nth-child(2) { animation-delay: 2s; }
+  .marca i:nth-child(3) { animation-delay: 3.2s; }
+  .espera .marca * { animation-play-state: paused; }
+  @keyframes caer {
+    0% { opacity: 0; transform: translateY(-9rem); }
+    55% { opacity: 1; transform: none; }
+    68% { transform: scale(1.12, .86); }
+    82% { transform: translateY(-.7rem) scale(.97, 1.04); }
+    100% { transform: none; }
+  }
+  @keyframes onda { from { opacity: .9; transform: scale(.08); } to { opacity: 0; transform: scale(1); } }
+  @keyframes aparecer-arriba { from { opacity: 0; } }
+  @keyframes aparecer { from { opacity: 0; transform: translateX(-.6rem); } }
+
+  /* Al explorar, el mapa se mueve libre y Google muestra su propio marcador. */
+  .libre iframe { pointer-events: auto; }
+  .libre .marca, .libre .boton { opacity: 0; visibility: hidden; }
   ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem 2.5rem; }
   li { font-weight: 500; text-wrap: balance; }
   @media (max-width: 48rem) {
     .arriba { grid-template-columns: 1fr; }
     ul { grid-template-columns: 1fr; }
+    .marca p { left: 0; bottom: 4.75rem; transform: translateX(-50%); text-align: center; animation-name: aparecer-arriba; }
+    .mapa .boton { top: auto; bottom: 3.5rem; right: auto; left: 50%; translate: -50%; white-space: nowrap; }
   }
 </style>
