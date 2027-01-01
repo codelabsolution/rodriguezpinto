@@ -16,4 +16,8 @@
   --margen: clamp(1.25rem, 4vw, 4rem);
   --seccion: clamp(5rem, 11vw, 10rem);
   --radio: 14px;
+
+  /* Colores un poco más vivos en las fotos. 1 = sin cambio. */
+  --vivo: saturate(1.16) contrast(1.04);
+  --vivo-suave: saturate(1.07) contrast(1.02);
 }
