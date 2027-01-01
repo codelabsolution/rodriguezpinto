@@ -1,7 +1,7 @@
 ---
 import { sitio, universidades } from '../data/sitio.js';
 const punto = `${sitio.coordenadas.lat},${sitio.coordenadas.lng}`;
-const mapa = 'https://www.google.com/maps?z=17&hl=es&output=embed';
+const mapa = 'https://www.google.com/maps?z=18&hl=es&output=embed';
 ---
 <section class="seccion" id="ubicacion">
   <div class="contenedor">
@@ -13,7 +13,7 @@ const mapa = 'https://www.google.com/maps?z=17&hl=es&output=embed';
       </div>
     </div>
     <div class="mapa">
-      <iframe title={`Mapa de ${sitio.direccion}`} src={`${mapa}&ll=${punto}`} data-libre={`${mapa}&q=${punto}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="marco" data-titulo={`Mapa de ${sitio.direccion}`} data-inicio={`${mapa}&ll=${punto}`} data-libre={`${mapa}&q=${punto}`}></div>
       <div class="marca">
         <i></i><i></i><i></i>
         <svg viewBox="0 0 48 62" aria-hidden="true">
@@ -37,7 +37,8 @@ const mapa = 'https://www.google.com/maps?z=17&hl=es&output=embed';
   h2 { max-width: 15ch; }
   .direccion { font-size: 1.2rem; max-width: 30ch; margin-bottom: 1.25rem; }
   .mapa { position: relative; height: clamp(22rem, 45vw, 36rem); margin-block: clamp(2rem, 5vw, 4rem) 2rem; border-radius: var(--radio); overflow: hidden; background: var(--celeste-claro); }
-  iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .marco { height: 100%; }
+  .marco :global(iframe) { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
   .mapa .boton { position: absolute; right: 1rem; top: 1rem; min-height: 2.75rem; padding: .5rem 1.25rem; box-shadow: 0 4px 16px #4b0f2233; }
 
   /* El punto va siempre al centro, que es donde el mapa se abre. */
@@ -61,7 +62,7 @@ const mapa = 'https://www.google.com/maps?z=17&hl=es&output=embed';
   @keyframes aparecer { from { opacity: 0; transform: translateX(-.6rem); } }
 
   /* Al explorar, el mapa se mueve libre y Google muestra su propio marcador. */
-  .libre iframe { pointer-events: auto; }
+  .libre .marco :global(iframe) { pointer-events: auto; }
   .libre .marca, .libre .boton { opacity: 0; visibility: hidden; }
   ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem 2.5rem; }
   li { font-weight: 500; text-wrap: balance; }
