@@ -85,7 +85,7 @@ const silueta = await getImage({ src: edificio, width: 800, format: 'webp', qual
       radial-gradient(8% 68% at 84% 100%, #000, #0007 45%, transparent),
       linear-gradient(to top, #0007, transparent 42%);
   }
-  [data-cielo='noche'] .iluminada { opacity: .9; transition: opacity 1.8s .4s; }
+  [data-cielo='noche'] .iluminada { opacity: .9; transition: opacity 1s .2s; }
 
   /* Sol desde la izquierda, recortado con la silueta del edificio. */
   .sol {
@@ -107,7 +107,7 @@ const silueta = await getImage({ src: edificio, width: 800, format: 'webp', qual
       conic-gradient(from -3deg at 88% 104%, transparent, #ffdca01c 6deg, transparent 12deg);
     mask-image: linear-gradient(to top, #000 15%, transparent 88%);
   }
-  [data-cielo='noche'] .edificio::before { opacity: 1; transition: opacity 1.8s .6s; }
+  [data-cielo='noche'] .edificio::before { opacity: 1; transition: opacity 1s .2s; }
 
   .oferta { grid-area: 2 / 1 / 3 / 2; align-self: end; padding-bottom: 2rem; }
   .oferta p { font-size: 1.2rem; max-width: 27ch; margin-bottom: 1.5rem; }

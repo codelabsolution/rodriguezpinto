@@ -18,7 +18,7 @@ const capa = (cantidad, brillo) =>
 
 <style>
   .estrellas { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .6s; }
-  :global([data-cielo='noche']) .estrellas { opacity: 1; transition: opacity 2s .4s; }
+  :global([data-cielo='noche']) .estrellas { opacity: 1; transition: opacity 1s .1s; }
   i { position: absolute; top: 0; left: 0; width: 1px; height: 1px; border-radius: 50%; }
   .medias { width: 2px; height: 2px; }
 
@@ -31,7 +31,7 @@ const capa = (cantidad, brillo) =>
   .segunda { top: 4%; left: 38%; width: 6.5rem; }
   :global([data-cielo='noche']) .medias { animation: titilar 4.5s ease-in-out infinite alternate; }
   :global([data-cielo='noche']) .otras { animation-duration: 3.1s; animation-delay: -1.7s; }
-  :global([data-cielo='noche']) b { animation: fugaz 11s 2.5s linear infinite; }
+  :global([data-cielo='noche']) b { animation: fugaz 11s 1.2s linear infinite; }
   :global([data-cielo='noche']) .segunda { animation-duration: 17s; animation-delay: 8s; }
   @keyframes titilar { from { opacity: 1; } to { opacity: .35; } }
   @keyframes fugaz {

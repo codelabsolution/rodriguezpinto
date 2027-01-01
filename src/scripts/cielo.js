@@ -1,6 +1,6 @@
 // El cielo parte según la hora de Concepción y avanza solo: día, atardecer, noche.
 // Si la persona elige uno, lo muestra y después sigue avanzando desde ahí.
-const SEGUNDOS = 6; // cuánto dura cada momento
+const SEGUNDOS = 4; // cuánto dura cada momento
 
 const portada = document.querySelector('.portada');
 const botones = portada.querySelectorAll('[data-ver]');
