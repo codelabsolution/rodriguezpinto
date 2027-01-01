@@ -8,12 +8,12 @@ import { sitio } from '../data/sitio.js';
     <h2>Dos dormitorios, dos baños, estacionamiento y bodega.</h2>
     <div class="rejilla">
       <div class="video" data-video={sitio.videoId}>
-        <Image src={f.dormitorio} alt="Dormitorio con ventanal, terraza y vista a la ciudad" widths={[640, 960, 1280]} sizes="(max-width: 48rem) 92vw, 64vw" quality={84} />
+        <Image src={f.dormitorio} alt="Dormitorio con ventanal, terraza y vista a la ciudad" widths={[640, 960, 1280]} sizes="(max-width: 40rem) 92vw, 64vw" quality={84} />
         <button class="boton" type="button">Ver video</button>
       </div>
       <p>Ventanales que dejan entrar la luz y la ciudad.</p>
-      <Image class="detalle" src={f.detalle} alt="Cajones y cubierta de la cocina iluminados por el sol" widths={[400, 727]} sizes="(max-width: 48rem) 60vw, 28vw" />
-      <Image class="cocina" src={f.cocina} alt="Cocina con muebles de madera y cubierta de piedra" widths={[480, 800, 1080]} sizes="(max-width: 48rem) 92vw, 45vw" />
+      <Image class="detalle" src={f.detalle} alt="Cajones y cubierta de la cocina iluminados por el sol" widths={[400, 727]} sizes="(max-width: 40rem) 60vw, 28vw" />
+      <Image class="cocina" src={f.cocina} alt="Cocina con muebles de madera y cubierta de piedra" widths={[480, 800, 1080]} sizes="(max-width: 40rem) 92vw, 45vw" />
       <p class="nota">Cocina con muebles en tono madera, cubierta de piedra y ventana propia. Los gastos comunes se pagan aparte.</p>
     </div>
     <div class="cocinas">
@@ -21,7 +21,7 @@ import { sitio } from '../data/sitio.js';
         <div class="fila">
           {fila.map(({ foto, alt }) => {
             const forma = foto.width / foto.height;
-            return <Image class:list={['foto', forma < 1 && 'vertical']} src={foto} alt={alt} widths={[400, 640, 896, foto.width].filter((w, i, l) => w <= foto.width && l.indexOf(w) === i)} sizes={`(max-width: 48rem) 92vw, ${forma < 1 ? 34 : 60}vw`} quality={82} style={`--forma:${forma.toFixed(4)}`} />;
+            return <Image class:list={['foto', forma < 1 && 'vertical']} src={foto} alt={alt} widths={[400, 640, 896, foto.width].filter((w, i, l) => w <= foto.width && l.indexOf(w) === i)} sizes={`(max-width: 40rem) 92vw, ${forma < 1 ? 34 : 60}vw`} quality={82} style={`--forma:${forma.toFixed(4)}`} />;
           })}
         </div>
       ))}
@@ -56,7 +56,7 @@ import { sitio } from '../data/sitio.js';
   .foto { flex: var(--forma) 1 0; min-width: 0; width: 0; height: auto; aspect-ratio: var(--forma); object-fit: cover; }
   .cocinas p { font-size: .9375rem; color: var(--granate-suave); max-width: 70ch; }
 
-  @media (max-width: 48rem) {
+  @media (max-width: 40rem) {
     .cocinas { flex-flow: row wrap; gap: .75rem; }
     .fila { display: contents; }
     .foto { flex: 1 1 100%; }

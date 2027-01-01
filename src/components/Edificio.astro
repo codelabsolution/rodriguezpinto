@@ -49,7 +49,7 @@ import { edificio } from '../data/fotos.js';
   button[aria-pressed='true'] .texto { visibility: visible; height: auto; padding-block: .3rem .6rem; }
   .panel p { color: #dcc3cb; max-width: 42ch; }
 
-  @media (max-width: 48rem) {
+  @media (max-width: 40rem), (max-width: 64rem) and (orientation: portrait) {
     .rejilla { display: flex; flex-direction: column; gap: 1rem; padding-block: 1.5rem; }
     .fotos { flex: 1; min-height: 0; }
     .panel { display: contents; }
@@ -58,6 +58,8 @@ import { edificio } from '../data/fotos.js';
     button { padding: .2rem 0; }
     .panel p { font-size: .875rem; line-height: 1.4; padding-right: 8.25rem; } /* deja libre el botón de WhatsApp */
   }
+
+  @media (max-width: 64rem) and (min-height: 44rem) { button { min-height: 2.75rem; } }
 
   /* Pantallas muy bajas (celular acostado): sin contenido fijo, se elige con un toque. */
   @media (max-height: 30rem) {

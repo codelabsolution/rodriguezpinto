@@ -13,7 +13,7 @@ const cielos = [
   { id: 'tarde', texto: 'Atardecer' },
   { id: 'noche', texto: 'Noche' },
 ];
-const foto = { src: edificio, widths: [480, 800, 1200, 1560], sizes: '(max-width: 48rem) 100vw, 58vw', format: 'webp', quality: 84, loading: 'eager' };
+const foto = { src: edificio, widths: [480, 800, 1200, 1560], sizes: '(max-width: 40rem) 100vw, 58vw', format: 'webp', quality: 84, loading: 'eager' };
 const silueta = await getImage({ src: edificio, width: 800, format: 'webp', quality: 84 });
 ---
 <section class="portada" data-cielo="dia">
@@ -117,13 +117,34 @@ const silueta = await getImage({ src: edificio, width: 800, format: 'webp', qual
   .cielos button { min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; font-weight: 500; }
   .cielos button[aria-pressed='true'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; }
 
-  @media (max-width: 48rem) {
+  @media (max-width: 40rem) {
     .escena { grid-template: auto auto auto 1fr / 1fr; }
     h1, .edificio, .oferta, .cielos { grid-area: auto; }
     h1 { order: 1; }
     .oferta { order: 2; padding: 1.25rem 0 0; }
-    .oferta p { font-size: 1.0625rem; }
+    .oferta p { font-size: 1.0625rem; max-width: 33ch; }
     .cielos { order: 3; padding: .75rem 0 .5rem; }
     .edificio { order: 4; justify-self: center; align-self: end; width: 100%; }
+  }
+
+  /* Tablet vertical: título y oferta lado a lado, y el edificio grande abajo. */
+  @media (min-width: 40.01rem) and (max-width: 64rem) and (orientation: portrait) {
+    .escena { --letra: 9.4vw; grid-template: auto auto 1fr / auto minmax(0, 1fr); column-gap: 2.5rem; }
+    h1 { grid-area: 1 / 1; font-size: var(--letra); padding-top: 1.5rem; }
+    .oferta { grid-area: 1 / 2; padding-bottom: .5rem; }
+    .cielos { grid-area: 2 / 1 / 3 / 3; padding: 1.25rem 0 .5rem; }
+    .edificio { grid-area: 3 / 1 / 4 / 3; width: min(100%, (100svh - 12.5rem - var(--letra) * 4.1) * 1560 / 1354); }
+  }
+
+  /* Celular horizontal: todo en una sola pantalla. */
+  @media (min-width: 35rem) and (max-height: 30rem) {
+    .portada :global(header) { min-height: 3.75rem; }
+    .escena { grid-template: auto 1fr auto / minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 1.5rem; }
+    h1 { grid-area: 1 / 1; font-size: min(5vw, 11.5svh); max-width: 18ch; padding-top: .25rem; }
+    .oferta { grid-area: 2 / 1; padding-block: .75rem .25rem; }
+    .oferta p { font-size: 1rem; line-height: 1.4; max-width: 38ch; margin-bottom: .75rem; }
+    .oferta .boton { min-height: 2.75rem; padding-block: .4rem; }
+    .cielos { grid-area: 3 / 1; padding-bottom: .5rem; }
+    .edificio { grid-area: 1 / 2 / 4 / 3; order: 0; width: min(100%, (100svh - 4rem) * 1560 / 1354); }
   }
 </style>

@@ -20,4 +20,3 @@ npm run og       # regenera la imagen para compartir
 | `src/assets/` | Fotos y logos |
 | `scripts/` | Generadores de logos e imagen para compartir |
 
-La página `/logo` presenta el logo nuevo. Se puede borrar antes de publicar.

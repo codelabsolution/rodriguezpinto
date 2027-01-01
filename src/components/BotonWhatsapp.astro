@@ -17,4 +17,6 @@ import { enlaceWhatsapp, mensajeVisita } from '../data/sitio.js';
   }
   .flotante.visible { visibility: visible; opacity: 1; }
   .flotante:hover { background: #6d1933; }
+  /* En pantallas chicas pasa sobre la sección granate: el borde lo mantiene visible. */
+  @media (max-width: 64rem) { .flotante { box-shadow: 0 0 0 1px #ffffff59; } }
 </style>
