@@ -6,7 +6,7 @@ import { edificio } from '../data/fotos.js';
   <div class="contenedor rejilla">
     <div class="fotos">
       {edificio.map((e, i) => (
-        <Image id={`foto-${e.id}`} class:list={[{ activa: i === 0 }]} src={e.foto} alt={e.alt} widths={[480, 720, 1000]} sizes="(max-width: 48rem) 92vw, 46vw" />
+        <Image id={`foto-${e.id}`} class:list={[{ activa: i === 0 }]} src={e.foto} alt={e.alt} widths={[480, 720, 1000]} sizes="(max-width: 40rem) 125vw, (max-width: 64rem) 92vw, 46vw" />
       ))}
     </div>
     <div class="panel">
@@ -67,5 +67,19 @@ import { edificio } from '../data/fotos.js';
     .rejilla { position: static; height: auto; }
     .fotos { flex: none; aspect-ratio: 4 / 3; }
     .nombre { font-size: 1.6rem; }
+  }
+
+  /* Celular vertical: la foto ocupa casi toda la pantalla y los nombres van en una fila. */
+  @media (max-width: 40rem) and (min-height: 30.01rem) {
+    .rejilla { gap: .75rem; padding-block: 1.25rem 1.1rem; }
+    h2 { font-size: 1.3rem; }
+    .fotos { margin-inline: calc(var(--margen) * -1); border-radius: 0; }
+    ul { position: relative; display: flex; justify-content: space-between; padding-bottom: 3rem; }
+    button { width: auto; min-height: 2.75rem; padding: 0; }
+    .nombre { font-size: clamp(.9rem, 4.2vw, 1.125rem); letter-spacing: -.01em; padding-bottom: .2rem; border-bottom: 2px solid transparent; }
+    button[aria-pressed='true'] .nombre { border-color: currentColor; }
+    .texto { position: absolute; inset: 2.75rem 0 auto; line-height: 1.4; }
+    button[aria-pressed='true'] .texto { padding: 0; }
+    .panel p { min-height: 3.25rem; display: flex; align-items: center; }
   }
 </style>
