@@ -1,6 +1,10 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Cabecera from './Cabecera.astro';
+import Estrellas from './Estrellas.astro';
+import Luces from './Luces.astro';
+import Nubes from './Nubes.astro';
+import Reflejos from './Reflejos.astro';
 import edificio from '../assets/fotos/edificio-recorte.png';
 import { enlaceWhatsapp, mensajeVisita } from '../data/sitio.js';
 
@@ -9,12 +13,22 @@ const cielos = [
   { id: 'tarde', texto: 'Atardecer' },
   { id: 'noche', texto: 'Noche' },
 ];
+const foto = { src: edificio, widths: [480, 800, 1200, 1560], sizes: '(max-width: 48rem) 100vw, 58vw', format: 'webp', quality: 84, loading: 'eager' };
+const silueta = await getImage({ src: edificio, width: 800, format: 'webp', quality: 84 });
 ---
 <section class="portada" data-cielo="dia">
+  <Estrellas />
+  <Nubes />
   <Cabecera />
   <div class="contenedor escena">
     <h1>En la esquina de Rodríguez con Pinto</h1>
-    <Image class="edificio" src={edificio} alt="Fachada del Edificio Rodríguez Pinto" widths={[480, 800, 1200, 1560]} sizes="(max-width: 48rem) 100vw, 58vw" format="webp" quality={84} loading="eager" fetchpriority="high" />
+    <div class="edificio" style={`--silueta:url("${silueta.src}")`}>
+      <Image class="fachada" {...foto} alt="Fachada del Edificio Rodríguez Pinto" fetchpriority="high" />
+      <Image class="iluminada" {...foto} alt="" />
+      <div class="sol"></div>
+      <Reflejos />
+      <Luces />
+    </div>
     <div class="oferta">
       <p>Departamentos nuevos en venta en Concepción, con 2&nbsp;dormitorios y entrega inmediata.</p>
       <a class="boton" href={enlaceWhatsapp(mensajeVisita)} target="_blank" rel="noopener">Agendar visita</a>
@@ -36,6 +50,7 @@ const cielos = [
 <style>
   .portada {
     --alto: #8fc3e2; --bajo: #e4f1f8;
+    position: relative; isolation: isolate;
     display: flex; flex-direction: column; min-height: 100svh; overflow: hidden;
     background: linear-gradient(var(--alto), var(--bajo)); color: var(--granate);
     transition: --alto 1.2s, --bajo 1.2s, color .8s;
@@ -51,11 +66,48 @@ const cielos = [
   h1 { grid-area: 1 / 1 / 2 / 3; font-size: var(--t-xl); max-width: 10.5ch; padding-top: clamp(1rem, 4vh, 3rem); position: relative; z-index: 1; }
   .edificio {
     grid-area: 1 / 2 / 4 / 3; align-self: end; justify-self: end;
-    width: auto; max-width: 100%; max-height: calc(100svh - 5.5rem); object-fit: contain; object-position: bottom;
-    transition: filter 1.2s;
+    position: relative; width: min(100%, (100svh - 5.5rem) * 1560 / 1354); aspect-ratio: 1560 / 1354;
   }
-  [data-cielo='tarde'] .edificio { filter: sepia(.28) saturate(1.25) brightness(.94); }
-  [data-cielo='noche'] .edificio { filter: brightness(.5) saturate(.75) hue-rotate(-12deg) contrast(1.1); }
+  .edificio img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fachada { transition: filter 1.2s; }
+  [data-cielo='tarde'] .fachada { filter: sepia(.28) saturate(1.25) brightness(.94); }
+  [data-cielo='noche'] .fachada { filter: brightness(.36) saturate(.7) hue-rotate(-14deg) contrast(1.08); }
+
+  /* La misma foto, más clara y cálida, visible solo donde pegan los focos que suben por la fachada. */
+  .iluminada {
+    opacity: 0; transition: opacity .8s; filter: sepia(.35) saturate(1.35) brightness(1.02);
+    mask-image:
+      radial-gradient(9% 82% at 37% 100%, #000, #0008 45%, transparent),
+      radial-gradient(8% 62% at 22% 100%, #000, #0007 45%, transparent),
+      radial-gradient(7% 46% at 9% 100%, #000c, transparent),
+      radial-gradient(8% 66% at 54% 100%, #000d, #0006 45%, transparent),
+      radial-gradient(7% 58% at 70% 100%, #000c, transparent),
+      radial-gradient(8% 68% at 84% 100%, #000, #0007 45%, transparent),
+      linear-gradient(to top, #0007, transparent 42%);
+  }
+  [data-cielo='noche'] .iluminada { opacity: .9; transition: opacity 1.8s .4s; }
+
+  /* Sol desde la izquierda, recortado con la silueta del edificio. */
+  .sol {
+    position: absolute; inset: 0; mix-blend-mode: soft-light; transition: opacity 1.2s;
+    background: linear-gradient(102deg, #ffd98a, #ffe6b3aa 32%, transparent 52%);
+    mask: var(--silueta) 0 0 / 100% 100% no-repeat;
+    animation: asomar 16s ease-in-out infinite alternate;
+  }
+  [data-cielo='tarde'] .sol { background: linear-gradient(102deg, #ff9d5c, #ffb877aa 36%, transparent 62%); }
+  [data-cielo='noche'] .sol { opacity: 0; animation: none; }
+  @keyframes asomar { from { opacity: .45; } to { opacity: 1; } }
+
+  /* Resplandor de la calle y haces de los focos, detrás del edificio. */
+  .edificio::before {
+    content: ''; position: absolute; inset: -12% -14% 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .8s;
+    background:
+      radial-gradient(50% 32% at 50% 100%, #ffb45a66, #ffb45a22 55%, transparent),
+      conic-gradient(from -9deg at 13% 104%, transparent, #ffdca01c 6deg, transparent 12deg),
+      conic-gradient(from -3deg at 88% 104%, transparent, #ffdca01c 6deg, transparent 12deg);
+    mask-image: linear-gradient(to top, #000 15%, transparent 88%);
+  }
+  [data-cielo='noche'] .edificio::before { opacity: 1; transition: opacity 1.8s .6s; }
 
   .oferta { grid-area: 2 / 1 / 3 / 2; align-self: end; padding-bottom: 2rem; }
   .oferta p { font-size: 1.2rem; max-width: 27ch; margin-bottom: 1.5rem; }
@@ -72,6 +124,6 @@ const cielos = [
     .oferta { order: 2; padding: 1.25rem 0 0; }
     .oferta p { font-size: 1.0625rem; }
     .cielos { order: 3; padding: .75rem 0 .5rem; }
-    .edificio { order: 4; justify-self: center; max-height: none; }
+    .edificio { order: 4; justify-self: center; align-self: end; width: 100%; }
   }
 </style>

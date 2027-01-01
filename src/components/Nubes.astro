@@ -1,0 +1,33 @@
+---
+// Nubes del día y del atardecer. Cruzan muy lento, por detrás del texto y del edificio.
+import nube1 from '../assets/cielo/nube-1.webp';
+import nube2 from '../assets/cielo/nube-2.webp';
+import velo from '../assets/cielo/velo.webp';
+
+// alto: posición vertical; duracion: segundos en cruzar; avance: por dónde va al abrir la página (0 a 1)
+const nubes = [
+  { img: velo, alto: 2, ancho: 62, duracion: 260, avance: 0.3, opacidad: 0.75 },
+  { img: nube1, alto: 9, ancho: 34, duracion: 170, avance: 0.66, opacidad: 0.9 },
+  { img: nube2, alto: 30, ancho: 22, duracion: 210, avance: 0.47, opacidad: 0.7 },
+  { img: nube2, alto: 20, ancho: 27, duracion: 185, avance: 0.93, opacidad: 0.8 },
+  { img: velo, alto: 38, ancho: 50, duracion: 300, avance: 0.84, opacidad: 0.6 },
+];
+---
+<div class="nubes" aria-hidden="true">
+  {nubes.map((n) => (
+    <img src={n.img.src} width={n.img.width} height={n.img.height} alt="" decoding="async"
+      style={`top:${n.alto}svh;--ancho:${n.ancho}vw;--dura:${n.duracion}s;--parte:-${Math.round(n.duracion * n.avance)}s;--quieta:${Math.round(n.avance * 150 - 50)}vw;opacity:${n.opacidad}`} />
+  ))}
+</div>
+
+<style>
+  .nubes { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; transition: opacity 1.4s, filter 1.4s; }
+  :global([data-cielo='tarde']) .nubes { filter: sepia(.55) saturate(2.3) hue-rotate(-58deg) brightness(1.02); opacity: .85; }
+  :global([data-cielo='noche']) .nubes { opacity: 0; }
+  img {
+    position: absolute; left: 0; width: max(var(--ancho), 17rem); max-width: none; height: auto;
+    transform: translateX(var(--quieta)); animation: cruzar var(--dura) var(--parte) linear infinite;
+  }
+  :global([data-cielo='noche']) img { animation-play-state: paused; }
+  @keyframes cruzar { from { transform: translateX(max(-62vw, -100%)) translateX(-10vw); } to { transform: translateX(105vw); } }
+</style>

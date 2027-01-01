@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "logos": "node scripts/generar-logos.mjs",
-    "og": "node scripts/generar-og.mjs"
+    "og": "node scripts/generar-og.mjs",
+    "nubes": "node scripts/generar-nubes.mjs"
   },
   "dependencies": {
     "@fontsource-variable/funnel-display": "^6.0.0",

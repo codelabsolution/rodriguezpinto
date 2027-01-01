@@ -1,0 +1,70 @@
+---
+// Luces del edificio. De noche se encienden todas; al atardecer, solo algunas ventanas.
+import { ventanas } from '../data/ventanas.js';
+
+const balcones = [
+  '312,1005 490,924 485,960 303,1050', '345,826 513,708 507,736 339,871', '378,675 527,541 521,571 370,711',
+  '216,991 305,927 294,983 208,1030', '199,1072 286,1027 272,1086 180,1145',
+];
+// Focos reales de las franjas granate
+const focos = [
+  [618, 160], [616, 201], [613, 250], [610, 301], [607, 358], [603, 423], [599, 496], [595, 575], [590, 667], [585, 770], [578, 891],
+  [1073, 409], [1085, 443], [1097, 479], [1109, 518], [1123, 557], [1137, 600], [1153, 647], [1169, 696], [1187, 749], [1206, 806], [1227, 866], [1250, 932], [1271, 1001], [1299, 1077],
+];
+// Se encienden de a poco y en desorden
+const espera = (i) => `--espera:${(0.5 + ((i * 7) % 17) * 0.11).toFixed(2)}s`;
+
+// Cada ventana tiene su propio tono e intensidad, como en un edificio habitado.
+const tonos = ['calida', 'ambar', 'calida', 'blanca', 'tenue', 'calida', 'ambar', 'tenue', 'blanca', 'calida', 'tenue'];
+const fuerza = (i) => (0.66 + ((i * 5) % 7) * 0.045).toFixed(2);
+// Las ventanas anchas llevan cortina a un lado y el marco de la hoja corredera.
+const detalle = (puntos) => {
+  const p = puntos.split(' ').map((v) => v.split(',').map(Number));
+  if (p.length !== 4 || p[1][0] - p[0][0] < 50) return null;
+  const en = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t].map((n) => n.toFixed(1)).join(',');
+  const franja = (a, b) => [en(p[0], p[1], a), en(p[0], p[1], b), en(p[3], p[2], b), en(p[3], p[2], a)].join(' ');
+  return { cortinas: [franja(0, 0.2), franja(0.86, 1)], marco: franja(0.62, 0.66) };
+};
+---
+<svg class="luces" viewBox="0 0 1560 1354" aria-hidden="true">
+  <defs>
+    {[['calida', '#ffeec4', '#f2b25c', '#a8642a'], ['ambar', '#ffd795', '#dd8f3c', '#7d431d'], ['blanca', '#fff8e8', '#e6d3ac', '#94805f'], ['tenue', '#dca765', '#925c30', '#4a2c1f']].map(([id, a, b, c]) => (
+      <radialGradient id={`luz-${id}`} cx=".55" cy=".12" r="1.05">
+        <stop offset="0" stop-color={a} /><stop offset=".5" stop-color={b} /><stop offset="1" stop-color={c} />
+      </radialGradient>
+    ))}
+    <pattern id="luz-cortina" width="5" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0h5v8H0z" fill="#fff0d0" fill-opacity=".28" /><path d="M0 0h2v8H0z" fill="#5a3216" fill-opacity=".3" />
+    </pattern>
+    <radialGradient id="luz-foco">
+      <stop offset="0" stop-color="#fff6dc" /><stop offset=".18" stop-color="#ffdc94" stop-opacity=".75" /><stop offset="1" stop-color="#ffb650" stop-opacity="0" />
+    </radialGradient>
+    <filter id="luz-halo" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="13" /></filter>
+  </defs>
+  <g class="halo" filter="url(#luz-halo)">{ventanas.map((p) => <polygon points={p} />)}</g>
+  <g class="balcones">{balcones.map((p, i) => <polygon points={p} style={espera(i + 3)} />)}</g>
+  <g class="ventanas">{ventanas.map((p, i) => {
+    const d = detalle(p);
+    return (
+      <g style={`${espera(i)};--fuerza:${fuerza(i)}`}>
+        <polygon points={p} fill={`url(#luz-${tonos[i % tonos.length]})`} />
+        {d && i % 3 !== 1 && d.cortinas.map((c) => <polygon points={c} fill="url(#luz-cortina)" />)}
+        {d && <polygon points={d.marco} fill="#5b4636" />}
+      </g>
+    );
+  })}</g>
+  <g class="focos">{focos.map(([x, y], i) => <circle cx={x} cy={y} r="24" style={`--espera:${(0.3 + (i % 14) * 0.07).toFixed(2)}s`} />)}</g>
+</svg>
+
+<style>
+  .luces { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .ventanas g, .balcones polygon, .focos circle, .halo { opacity: 0; transition: opacity .5s; }
+  .balcones polygon { fill: url(#luz-calida); }
+  .luces circle { fill: url(#luz-foco); }
+  .halo polygon { fill: #ffac45; }
+  :global([data-cielo='noche']) .halo { opacity: .5; transition: opacity 1.6s .8s; }
+  :global([data-cielo='noche']) .ventanas g { opacity: var(--fuerza); transition-delay: var(--espera); }
+  :global([data-cielo='noche']) .balcones polygon { opacity: .42; transition-delay: var(--espera); }
+  :global([data-cielo='noche']) .focos circle { opacity: 1; transition-delay: var(--espera); }
+  :global([data-cielo='tarde']) .ventanas g:nth-child(4n + 2) { opacity: .62; transition-delay: var(--espera); }
+</style>
